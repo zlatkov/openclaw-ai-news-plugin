@@ -1,0 +1,82 @@
+{
+  "name": "ai-news-plugin",
+  "displayName": "AI News Digest",
+  "version": "0.1.0",
+  "description": "Proactively monitors LinkedIn, X/Twitter, GitHub, and RSS feeds. Filters posts with Claude AI based on your interests and delivers a digest to your configured channel.",
+  "author": "OpenClaw",
+  "extensions": "dist/index.js",
+  "configSchema": {
+    "type": "object",
+    "required": ["interests", "notifyChannel", "sources"],
+    "properties": {
+      "interests": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Topics you care about (e.g. 'TypeScript', 'AI safety', 'open source tooling')",
+        "uiHint": "tags"
+      },
+      "checkIntervalMinutes": {
+        "type": "number",
+        "default": 120,
+        "description": "How often to poll all sources (minutes)",
+        "uiHint": "number"
+      },
+      "notifyChannel": {
+        "type": "string",
+        "description": "OpenClaw channel ID or 'any' to send to the active channel",
+        "uiHint": "channel-picker"
+      },
+      "minRelevanceScore": {
+        "type": "number",
+        "default": 6,
+        "minimum": 0,
+        "maximum": 10,
+        "description": "Minimum Claude relevance score (0-10) to include a post in the digest",
+        "uiHint": "slider"
+      },
+      "sources": {
+        "type": "array",
+        "description": "List of profiles/feeds to monitor",
+        "uiHint": "table",
+        "items": {
+          "type": "object",
+          "required": ["url", "platform", "label"],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "Profile URL or RSS feed URL"
+            },
+            "platform": {
+              "type": "string",
+              "enum": ["x", "linkedin", "github", "rss"],
+              "description": "Platform identifier"
+            },
+            "label": {
+              "type": "string",
+              "description": "Human-readable name for this source"
+            },
+            "apiKey": {
+              "type": "string",
+              "description": "Per-source API key override (optional)"
+            }
+          }
+        }
+      },
+      "xApiKey": {
+        "type": "string",
+        "description": "Twitter/X Bearer Token for API v2 access (optional — falls back to Playwright)",
+        "uiHint": "password"
+      },
+      "githubToken": {
+        "type": "string",
+        "description": "GitHub Personal Access Token (optional — falls back to Playwright)",
+        "uiHint": "password"
+      },
+      "anthropicApiKey": {
+        "type": "string",
+        "description": "Anthropic API key for Claude-powered relevance scoring",
+        "uiHint": "password"
+      }
+    }
+  }
+}

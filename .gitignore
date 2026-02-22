@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.env
+seen-posts.json
+*.js.map
